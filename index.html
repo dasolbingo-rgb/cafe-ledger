@@ -192,7 +192,7 @@ window.claude={use:async n=>n==="downloads"?{save:async({filename,data})=>{
   const b=data instanceof Blob?data:new Blob([data],{type});
   const f=new File([b],filename,{type});
   if(navigator.canShare&&navigator.canShare({files:[f]})){
-    try{await navigator.share({files:[f],title:filename});return{status:"saved"}}
+    try{await navigator.share({files:[f]});return{status:"saved"}}
     catch(e){if(e&&e.name==="AbortError")throw{code:"declined"}}
   }
   const u=URL.createObjectURL(b),a=document.createElement("a");
